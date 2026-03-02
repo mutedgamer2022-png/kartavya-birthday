@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Happy Birthday Bhalu</title>
+
+<style>
+:root{
+  --purple1:#6a0dad;
+  --purple2:#b19cd9;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background:linear-gradient(135deg,var(--purple1),var(--purple2));
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  overflow:hidden;
+}
+
+/* Confetti */
+.confetti{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
+
+.confetti-piece{
+  position:absolute;
+  width:8px;
+  height:14px;
+  border-radius:2px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  0%{ transform:translateY(-10vh) rotate(0deg); }
+  100%{ transform:translateY(110vh) rotate(720deg); }
+}
+
+/* Card */
+.book{
+  position:relative;
+  z-index:2;
+  background:white;
+  width:95%;
+  max-width:450px;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.25);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  max-height:90vh;
+}
+
+.content{
+  overflow-y:auto;
+  padding-right:5px;
+}
+
+h1{
+  color:var(--purple1);
+  font-size:1.6rem;
+  text-align:center;
+  margin-bottom:15px;
+}
+
+p{
+  font-size:1rem;
+  line-height:1.6;
+  white-space:pre-wrap;
+}
+
+/* Buttons */
+.buttons{
+  display:flex;
+  justify-content:space-between;
+  margin-top:15px;
+}
+
+button{
+  flex:1;
+  margin:5px;
+  padding:14px 0;
+  font-size:1rem;
+  border:none;
+  border-radius:25px;
+  background:var(--purple1);
+  color:white;
+  cursor:pointer;
+}
+
+button:disabled{
+  opacity:0.5;
+}
+
+/* Pages */
+.page{ display:none; }
+.page.active{ display:block; }
+
+/* Spinning flower */
+.flower{
+  position:absolute;
+  top:-15px;
+  right:-15px;
+  width:60px;
+  height:60px;
+  animation:spin 18s linear infinite;
+}
+
+@keyframes spin{
+  from{ transform:rotate(0deg); }
+  to{ transform:rotate(360deg); }
+}
+
+/* Extra small phones */
+@media(max-width:350px){
+  h1{ font-size:1.3rem; }
+  p{ font-size:0.9rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="confetti" id="confetti"></div>
+
+<div class="book">
+
+<div class="flower">
+🌸
+</div>
+
+<div class="content">
+
+<div class="page active">
+<h1>💜 Happy Birthday Bhalu 🎉</h1>
+<p>
+You are that one person whom i trust the most you are my personal guider ❤️
+
+you are my personal diary 📖
+</p>
+</div>
+
+<div class="page">
+<p>
+ketlik var tane evu lagtu hase ke aa ketlu bole koi stop j nathi, 
+maro kadach avaj tane kan ma vagto hase to pn hu bolish 😂
+</p>
+</div>
+
+<div class="page">
+<p>
+mari problems and bakwas sambhadva mate very very thank you ❤️
+
+you are best and i will never leave you till the last breath of life 💜
+</p>
+</div>
+
+<div class="page">
+<p>
+love you brother and best friend ❤️
+
+sorry, tane mara lidhe khotu lagyu hoy to sorry gaguda. 💛
+</p>
+</div>
+
+</div>
+
+<div class="buttons">
+<button onclick="prevPage()" id="backBtn">⬅ Back</button>
+<button onclick="nextPage()" id="nextBtn">Next ➡</button>
+</div>
+
+</div>
+
+<script>
+let currentPage = 0;
+const pages = document.querySelectorAll('.page');
+
+function showPage(index){
+  pages.forEach((page,i)=>{
+    page.classList.toggle('active', i===index);
+  });
+
+  document.getElementById("backBtn").disabled = index===0;
+  document.getElementById("nextBtn").disabled = index===pages.length-1;
+}
+
+function nextPage(){
+  if(currentPage < pages.length-1){
+    currentPage++;
+    showPage(currentPage);
+  }
+}
+
+function prevPage(){
+  if(currentPage > 0){
+    currentPage--;
+    showPage(currentPage);
+  }
+}
+
+showPage(currentPage);
+
+/* Mobile optimized confetti */
+const colors = ["#FF6B6B","#FFD166","#6BCB77","#4D96FF","#F28C28","#FF9AA2","#B19CD9"];
+const container = document.getElementById("confetti");
+
+let pieces = window.innerWidth < 500 ? 18 : 35;
+
+for(let i=0;i<pieces;i++){
+  let conf = document.createElement("div");
+  conf.classList.add("confetti-piece");
+  conf.style.left = Math.random()*100 + "vw";
+  conf.style.background = colors[Math.floor(Math.random()*colors.length)];
+  conf.style.animationDuration = (5 + Math.random()*5) + "s";
+  conf.style.animationDelay = Math.random()*5 + "s";
+  container.appendChild(conf);
+}
+</script>
+
+</body>
+</html>
